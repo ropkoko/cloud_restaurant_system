@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Edit Profile
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/edit_profile.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="edit-profile-page">
+
+    <div class="edit-profile-card">
+
+        <h1>Edit Profile</h1>
+        <p class="subtitle">
+            Keep your account information up to date.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="profile-picture-section">
+
+                {% if request.user.profile_picture %}
+                    <img
+                        src="{{ request.user.profile_picture.url }}"
+                        class="profile-preview"
+                        id="preview-image"
+                        alt="Profile Picture"
+                    >
+                {% else %}
+                    <img
+                        src="{% static 'images/default-avatar.png' %}"
+                        class="profile-preview"
+                        id="preview-image"
+                        alt="Profile Picture"
+                    >
+                {% endif %}
+
+		<label class="upload-btn">
+			<i class="fas fa-upload"></i>
+			Upload New Picture
+			{{ form.profile_picture }}
+		</label>
+		    <small>
+			    JPG, JPEG or PNG<br>
+			    Maximum file size: 5 MB<br>
+			    Recommended size: 500 × 500 pixel
+		    </small>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Username</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    {{ form.first_name }}
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    {{ form.last_name }}
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Phone Number</label>
+                    {{ form.phone_number }}
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <a href="{% url 'profile' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}
+

@@ -1,0 +1,516 @@
+
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Cloud Restaurant
+{% endblock %}
+
+{% block content %}
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <i class="fas fa-utensils"></i>
+
+        Cloud Restaurant
+
+    </div>
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#">Menu</a>
+
+        <a href="#">About</a>
+
+	<a href="#">Reserve Table</a>
+
+        <a href="#">Contact</a>
+
+        <a href="#">Login</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Delicious Food
+            <br>
+            Delivered Fast
+        </h1>
+
+        <p>
+
+            Fresh meals prepared by professional chefs and delivered to your doorstep.
+
+        </p>
+
+        <a href="#" class="hero-btn">
+
+            Order Now
+
+        </a>
+
+	<a href="#" class="reserve-btn">
+		
+		Reserve Table
+
+	</a>
+
+
+    </div>
+
+</section>
+
+<section class="categories">
+
+    <h2>Food Categories</h2>
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <div class="category-card">
+
+            <img src="{{ category.image.url }}" alt="{{ category.name }}">
+
+            <h3>{{ category.name }}</h3>
+
+            <p>{{ category.description }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <p>No categories available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<section class="featured-meals">
+
+    <div class="section-title">
+
+        <h2>Featured Meals</h2>
+
+        <p>
+            Discover our chef's special dishes prepared with fresh ingredients.
+        </p>
+
+    </div>
+
+    <div class="featured-grid">
+
+        <div class="meal-card">
+
+		<img>
+
+            <div class="meal-content">
+
+                <h3>Pepperoni Pizza</h3>
+
+                <p>
+                    Crispy crust topped with pepperoni, mozzarella and fresh herbs.
+                </p>
+
+                <div class="meal-bottom">
+
+                    <span>KSh 1,200</span>
+
+                    <button>Add to Cart</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="meal-card">
+
+            <img >
+
+            <div class="meal-content">
+
+                <h3>Classic Burger</h3>
+
+                <p>
+                    Juicy grilled beef burger with fries and fresh vegetables.
+                </p>
+
+                <div class="meal-bottom">
+
+                    <span>KSh 850</span>
+
+                    <button>Add to Cart</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="meal-card">
+
+            <img >
+
+            <div class="meal-content">
+
+                <h3>Italian Pasta</h3>
+
+                <p>
+                    Creamy Alfredo pasta with grilled chicken and parmesan cheese.
+                </p>
+
+                <div class="meal-bottom">
+
+                    <span>KSh 950</span>
+
+                    <button>Add to Cart</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="popular-meals">
+
+    <div class="section-title">
+        <h2>Popular Meals</h2>
+        <p>Our customers' favorite dishes.</p>
+    </div>
+
+    <div class="popular-grid">
+
+        <div class="popular-card">
+            <i class="fas fa-fire"></i>
+            <h3>Grilled Chicken</h3>
+            <p>Tender grilled chicken served with fries and fresh salad.</p>
+            <span>KSh 1,100</span>
+        </div>
+
+        <div class="popular-card">
+            <i class="fas fa-fire"></i>
+            <h3>Beef Burger Deluxe</h3>
+            <p>Double beef burger with cheddar cheese and crispy fries.</p>
+            <span>KSh 950</span>
+        </div>
+
+        <div class="popular-card">
+            <i class="fas fa-fire"></i>
+            <h3>Seafood Pasta</h3>
+            <p>Creamy pasta with shrimp, calamari and parmesan cheese.</p>
+            <span>KSh 1,350</span>
+        </div>
+
+    </div>
+
+</section>
+<section class="testimonials">
+
+    <div class="section-title">
+
+        <h2>What Our Customers Say</h2>
+
+        <p>
+            Thousands of happy customers trust Cloud Restaurant every day.
+        </p>
+
+    </div>
+
+    <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+
+            <img 
+
+            <h3>Sarah Johnson</h3>
+
+            <div class="stars">
+
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+
+            </div>
+
+            <p>
+                "The food is always delicious and delivery is incredibly fast. I highly recommend Cloud Restaurant."
+            </p>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <img >
+
+            <h3>David Kimani</h3>
+
+            <div class="stars">
+
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+
+            </div>
+
+            <p>
+                "Excellent customer service and amazing meals. Definitely my favorite restaurant."
+            </p>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <img >
+
+            <h3>Grace Wanjiku</h3>
+
+            <div class="stars">
+
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+
+            </div>
+
+            <p>
+                "Beautiful ambience, fresh meals and friendly staff. I keep coming back."
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="gallery">
+
+    <div class="section-title">
+
+        <h2>Restaurant Gallery</h2>
+
+        <p>
+            Take a look at our restaurant and delicious meals.
+        </p>
+
+    </div>
+
+    <div class="gallery-grid">
+
+        <img >
+        <img >
+        <img 
+        <img >
+        <img >
+        <img >
+
+    </div>
+
+</section>
+	<section class="newsletter">
+
+    <div class="newsletter-content">
+
+        <h2>Subscribe to Our Newsletter</h2>
+
+        <p>
+            Get exclusive offers, discounts and updates on our newest meals.
+        </p>
+
+        <form class="newsletter-form">
+
+            <input
+                type="email"
+                placeholder="Enter your email address"
+            >
+
+            <button type="submit">
+                Subscribe
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<section class="contact">
+
+    <div class="section-title">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            We'd love to hear from you.
+        </p>
+
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <div class="contact-item">
+
+                <i class="fas fa-map-marker-alt"></i>
+
+                <div>
+
+                    <h3>Address</h3>
+
+                    <p>Nairobi, Kenya</p>
+
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <i class="fas fa-phone"></i>
+
+                <div>
+
+                    <h3>Phone</h3>
+
+                    <p>+254 700 123 456</p>
+
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <i class="fas fa-envelope"></i>
+
+                <div>
+
+                    <h3>Email</h3>
+
+                    <p>info@cloudrestaurant.com</p>
+
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <i class="fas fa-clock"></i>
+
+                <div>
+
+                    <h3>Opening Hours</h3>
+
+                    <p>Mon - Sun : 8:00 AM - 11:00 PM</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="map">
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb="
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+
+            <h2>Cloud Restaurant</h2>
+
+            <p>
+                Serving delicious meals with exceptional customer service and unforgettable dining experiences.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a href="#">Home</a></li>
+
+                <li><a href="#">Menu</a></li>
+
+                <li><a href="#">Reservations</a></li>
+
+                <li><a href="#">Contact</a></li>
+
+            </ul>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3>Contact</h3>
+
+            <p>📍 Nairobi, Kenya</p>
+
+            <p>📞 +254 700 123 456</p>
+
+            <p>✉ info@cloudrestaurant.com</p>
+
+        </div>
+
+        <div class="footer-social">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                <a href="#"><i class="fab fa-instagram"></i></a>
+
+                <a href="#"><i class="fab fa-twitter"></i></a>
+
+                <a href="#"><i class="fab fa-youtube"></i></a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Cloud Restaurant. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+{% endblock %}

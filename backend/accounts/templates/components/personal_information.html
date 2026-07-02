@@ -1,0 +1,24 @@
+<div class="info-card">
+	<h2>Personal Information</h2> 
+	<div class="info-grid"> <div> 
+			<label>Full Name</label> 
+			<p>{{ request.user.first_name }} {{ request.user.last_name }}</p> 
+		</div> 
+		<div> <label>Username</label> 
+			<p>{{ request.user.username }}</p> 
+		</div> <div> <label>Email</label> 
+			<p>{{ request.user.email }}</p> 
+		</div> 
+		<div> 
+			<label>Phone</label> 
+			<p>{{ request.user.phone_number }}</p> 
+		</div> 
+		<div> 
+			<label>Role</label> 
+			<p>{{ request.user.role|title }}</p> 
+		</div> <div> 
+			<label>Member Since</label> 
+			<p>{{ request.user.date_joined|date:"F d, Y" }}</p> 
+		</div> 
+	</div> 
+</div>

@@ -1,0 +1,47 @@
+<nav class="navbar">
+
+    <div class="navbar-left">
+
+        <h2>
+            Welcome,
+            {{ request.user.first_name }}
+        </h2>
+
+    </div>
+
+    <div class="navbar-right">
+
+        <button class="icon-btn">
+
+            <i class="fas fa-search"></i>
+
+        </button>
+
+        <button class="icon-btn">
+
+            <i class="fas fa-bell"></i>
+
+        </button>
+
+        <button class="icon-btn">
+
+            <i class="fas fa-envelope"></i>
+
+        </button>
+
+        <div class="profile-menu">
+
+            <img src="{{ request.user.profile_picture.url }}"
+    alt="Profile">
+
+            <span>
+
+                {{ request.user.first_name }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+</nav>

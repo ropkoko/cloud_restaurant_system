@@ -1,0 +1,61 @@
+<div class="profile-header">
+
+    <div class="profile-info">
+
+        <div class="profile-avatar">
+	<img src="{{ request.user.profile_picture.url }}" alt="Profile">
+
+            <span class="online"></span>
+
+        </div>
+
+        <div class="profile-text">
+
+            <h1>
+                {{ request.user.first_name }}
+                {{ request.user.last_name }}
+            </h1>
+
+            <span class="badge-role">
+                {{ request.user.role|title }}
+            </span>
+
+            <div class="profile-contact">
+
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    {{ request.user.email }}
+                </p>
+
+                <p>
+                    <i class="fas fa-phone"></i>
+                    {{ request.user.phone_number }}
+                </p>
+
+                <p>
+                    <i class="fas fa-calendar"></i>
+                    Joined
+                    {{ request.user.date_joined|date:"F d, Y" }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="profile-buttons">
+
+        <a href="{% url 'edit_profile' %}" class="btn-blue">
+            <i class="fas fa-user-edit"></i>
+            Edit Profile
+        </a>
+
+        <a href="{% url 'password_change' %}" class="btn-outline">
+            <i class="fas fa-lock"></i>
+            Change Password
+        </a>
+
+    </div>
+
+</div>

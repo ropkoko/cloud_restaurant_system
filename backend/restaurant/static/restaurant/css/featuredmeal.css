@@ -1,0 +1,149 @@
+/* ==========================================
+   FEATURED MEALS
+========================================== */
+
+.featured-meals{
+
+    padding:100px 8%;
+
+    background:#111827;
+
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+.section-title h2{
+
+    font-size:42px;
+
+    color:#ffffff;
+
+    margin-bottom:15px;
+
+}
+
+.section-title p{
+
+    color:#9ca3af;
+
+    font-size:18px;
+
+}
+
+.featured-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:35px;
+
+}
+
+.meal-card{
+
+    background:#1f2937;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    transition:.3s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+
+.meal-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.meal-card img{
+
+    width:100%;
+
+    height:250px;
+
+    object-fit:cover;
+
+}
+
+.meal-content{
+
+    padding:25px;
+
+}
+
+.meal-content h3{
+
+    color:white;
+
+    margin-bottom:12px;
+
+    font-size:24px;
+
+}
+
+.meal-content p{
+
+    color:#d1d5db;
+
+    line-height:1.7;
+
+    margin-bottom:25px;
+
+}
+
+.meal-bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.meal-bottom span{
+
+    color:#f59e0b;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.meal-bottom button{
+
+    background:#f59e0b;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.meal-bottom button:hover{
+
+    background:#d97706;
+
+}
